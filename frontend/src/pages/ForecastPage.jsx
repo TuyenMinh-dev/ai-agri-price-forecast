@@ -1,5 +1,6 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import ComparisonTable from '../components/ComparisonTable/ComparisonTable'
+import EvaluationPanel from '../components/EvaluationPanel/EvaluationPanel'
 import PageState from '../components/PageState/PageState'
 import Select from '../components/Select/Select'
 import useApi from '../utils/useApi'
@@ -23,7 +24,6 @@ export default function ForecastPage() {
 
   // Dự báo của sản phẩm trong ngày dự báo; các ngày dự báo khác chỉ dùng để báo lỗi dữ liệu
   const rows = forecastsOf(forecasts, product.productId, targetDate).sort((a, b) => a.model.localeCompare(b.model))
-  const otherDates = [...new Set(forecasts.filter(f => f.productId === product.productId).map(f => f.date))].sort()
   const main = mainForecast(rows)
   const unit = formatUnit(product.unit)
 
@@ -58,7 +58,7 @@ export default function ForecastPage() {
               <span style={{ color: '#e5a50a', display: 'block', marginBottom: '8px', fontSize: '15px', fontWeight: 'bold' }}>
                 ℹ️ Thông báo thị trường:
               </span>
-              Mặt hàng <strong>{cropLabel(product.crop)} – {product.name}</strong> hiện đã tạm dừng niêm yết trên trang nguồn 
+              Mặt hàng <strong>{cropLabel(product.crop)} – {product.name}</strong> hiện đã tạm dừng niêm yết trên trang nguồn
               (ngày ghi nhận giá cuối cùng là <strong>{showDate(product.date)}</strong>).
               <br />
               Để đảm bảo độ chính xác và tính khách quan khoa học, hệ thống <strong>chủ động không tạo dự báo</strong> đối với các chủng loại đã ngừng giao dịch thực tế.
@@ -70,7 +70,8 @@ export default function ForecastPage() {
           )}
         </section>
       )}
+
+      <EvaluationPanel productId={product.productId} unit={product.unit} />
     </div>
   )
 }
-

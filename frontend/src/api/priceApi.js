@@ -1,4 +1,4 @@
-﻿import { addDays } from '../utils/format'
+import { addDays } from '../utils/format'
 
 // Toàn bộ lời gọi backend nằm ở file này.
 const BASE_URL = import.meta.env?.VITE_API_URL ?? 'http://127.0.0.1:8000'
@@ -23,7 +23,7 @@ export const sortCrops = crops => [...crops].sort((a, b) => CROP_ORDER.indexOf(a
 
 // ---------- gọi API ----------
 
-const CACHE_MS = 10_000 // gộp các request trùng nhau (React StrictMode gọi effect 2 lần khi dev)
+const CACHE_MS = 120_000 // cache 2 phút để chuyển tab/sản phẩm mượt mà
 const cache = new Map()
 
 async function fetchJson(url, path) {
@@ -87,6 +87,13 @@ export async function getForecasts() {
     price: Number(f.predicted_price),
     model: f.model_name,
   }))
+}
+
+// GET /api/forecasts/evaluation → bảng chỉ số sai số & chuỗi đối chiếu Actual vs Predicted
+export async function getForecastEvaluation(productId, limit = 30) {
+  const params = { limit }
+  if (productId != null) params.product_id = productId
+  return request('/api/forecasts/evaluation', params)
 }
 
 // ---------- gộp dữ liệu cho từng trang ----------

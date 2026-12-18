@@ -41,10 +41,7 @@ MODEL_BUILDERS = {
 
 
 def steps_needed_to_reach_tomorrow(last_known_date) -> int:
-    """Tinh so buoc du bao can thiet de 'bat kip' dung ngay mai THAT (theo
-    dong ho may), khong chi dua vao ngay du lieu moi nhat dang co.
 
-    """
     last_date = last_known_date.date() if hasattr(last_known_date, "date") else last_known_date
     target_date = date.today() + timedelta(days=1)
     steps = (target_date - last_date).days

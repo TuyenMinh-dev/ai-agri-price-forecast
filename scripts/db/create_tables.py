@@ -11,8 +11,7 @@ from app.models.tables import Base
 def main():
     print("Đang tạo bảng trong CSDL...")
     Base.metadata.create_all(engine)
-    print("Đã tạo xong toàn bộ bảng: products, market_prices, weather_data, "
-          "yearly_production, forecasts")
+    print("Đã tạo xong toàn bộ bảng: products, market_prices, forecasts")
 
 
 if __name__ == "__main__":
