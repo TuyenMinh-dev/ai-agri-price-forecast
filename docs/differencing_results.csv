@@ -1,0 +1,10 @@
+﻿mode,model,n_folds,mae_mean,mae_std,rmse_mean,rmse_std,mape_mean
+Raw Price (Truoc),Naive,75,39.17,70.35,83.16,125.04,0.48
+Raw Price (Truoc),Linear Regression,75,226.2,1255.91,258.55,1255.96,2.32
+Raw Price (Truoc),Random Forest,75,193.51,251.45,228.72,274.13,2.41
+Raw Price (Truoc),XGBoost,75,208.21,295.28,247.28,312.57,2.54
+Raw Price (Truoc),LSTM,75,154.87,272.86,184.85,287.18,1.85
+Differencing Delta (Sau),Linear Regression,75,66.87,96.27,104.76,137.03,0.79
+Differencing Delta (Sau),Random Forest,75,61.33,73.12,102.47,123.19,0.74
+Differencing Delta (Sau),XGBoost,75,60.22,79.58,102.38,126.63,0.74
+Differencing Delta (Sau),LSTM,75,59.58,80.62,96.09,127.91,0.71
