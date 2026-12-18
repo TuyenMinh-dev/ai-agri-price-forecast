@@ -1,0 +1,19 @@
+﻿series,mode,model,n_folds,mae_mean,mae_std,rmse_mean,mape_mean
+Gao 5% tam Viet Nam (USD/tan),Raw Price,Naive,6,17.54,11.59,28.93,3.76
+Gao 5% tam Viet Nam (USD/tan),Raw Price,Linear Regression,6,19.04,11.84,30.7,4.06
+Gao 5% tam Viet Nam (USD/tan),Raw Price,Random Forest,6,41.65,41.46,57.96,9.13
+Gao 5% tam Viet Nam (USD/tan),Raw Price,XGBoost,6,40.66,41.64,53.4,8.81
+Gao 5% tam Viet Nam (USD/tan),Raw Price,LSTM,6,25.11,12.44,38.3,5.33
+Gao 5% tam Viet Nam (USD/tan),Differencing (Delta y_t),Linear Regression,6,17.68,11.45,30.26,3.77
+Gao 5% tam Viet Nam (USD/tan),Differencing (Delta y_t),Random Forest,6,20.19,11.11,35.76,4.52
+Gao 5% tam Viet Nam (USD/tan),Differencing (Delta y_t),XGBoost,6,20.09,10.85,32.24,4.43
+Gao 5% tam Viet Nam (USD/tan),Differencing (Delta y_t),LSTM,6,17.98,12.78,29.1,3.87
+Gao 5% tam Thai Lan (USD/tan),Raw Price,Naive,6,13.84,5.1,22.42,3.92
+Gao 5% tam Thai Lan (USD/tan),Raw Price,Linear Regression,6,13.66,5.28,21.78,3.84
+Gao 5% tam Thai Lan (USD/tan),Raw Price,Random Forest,6,30.19,25.98,47.2,8.12
+Gao 5% tam Thai Lan (USD/tan),Raw Price,XGBoost,6,33.62,26.45,51.47,8.83
+Gao 5% tam Thai Lan (USD/tan),Raw Price,LSTM,6,24.46,10.41,37.7,6.65
+Gao 5% tam Thai Lan (USD/tan),Differencing (Delta y_t),Linear Regression,6,13.33,5.11,21.35,3.76
+Gao 5% tam Thai Lan (USD/tan),Differencing (Delta y_t),Random Forest,6,15.19,4.93,23.68,4.43
+Gao 5% tam Thai Lan (USD/tan),Differencing (Delta y_t),XGBoost,6,16.86,5.23,26.33,5.07
+Gao 5% tam Thai Lan (USD/tan),Differencing (Delta y_t),LSTM,6,13.56,5.06,21.96,3.83
