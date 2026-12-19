@@ -24,7 +24,7 @@ Hệ thống thu thập dữ liệu giá nông sản thực tế theo ngày tạ
 ```
 
 * **Data Pipeline (`scripts/`):** Tự động thu thập giá nông sản hằng ngày từ `vietnambiz.vn` (gốc `luagaoviet.com`, mở rộng cà phê và hồ tiêu) cùng dữ liệu khí tượng từ NASA POWER API, nạp theo lô vào PostgreSQL trên Neon Cloud.
-* **ML & Deep Learning (`ml/`):** Tiền xử lý chuỗi thời gian chống rò rỉ dữ liệu (*No Data Leakage*), đối sánh 5 mô hình (`Naïve`, `Linear Regression`, `Random Forest`, `XGBoost`, `PriceLSTM`), thực nghiệm mở rộng với sai phân bậc 1 ($\Delta y_t$), đối chứng dài hạn World Bank và tinh chỉnh siêu tham số tự động.
+* **ML & Deep Learning (`ml/`):** Tiền xử lý chuỗi thời gian chống rò rỉ dữ liệu (*No Data Leakage*), đối sánh 5 mô hình (`Naïve`, `Linear Regression`, `Random Forest`, `XGBoost`, `PriceLSTM`), thực nghiệm mở rộng với sai phân bậc 1 (Δyₜ), đối chứng dài hạn World Bank và tinh chỉnh siêu tham số tự động.
 * **Web Application (`backend/`, `frontend/`):** FastAPI REST API kết nối với giao diện ReactJS (Vite) hiển thị bảng giá mới nhất, biểu đồ lịch sử, so sánh dự báo đa mô hình, bảng chỉ số sai số Walk-Forward (`75 folds`) và tự động lọc các mặt hàng ngừng niêm yết.
 
 ---
@@ -49,7 +49,7 @@ Hệ thống thu thập dữ liệu giá nông sản thực tế theo ngày tạ
 
 | Mô hình | Vai trò / Thiết lập chính |
 | :--- | :--- |
-| **Naïve** *(Baseline)* | Lấy trực tiếp giá phiên trước ($\hat{y}_t = y_{t-1}$) làm đường chuẩn cơ sở |
+| **Naïve** *(Baseline)* | Lấy trực tiếp giá phiên trước (ŷₜ = yₜ₋₁) làm đường chuẩn cơ sở |
 | **Linear Regression** | Hồi quy tuyến tính đa biến trên bộ đặc trưng trễ (`lag_1`, `rolling_mean_3`, `day_of_week`) |
 | **Random Forest** | Tổ hợp cây quyết định (Bagging), mặc định `n_estimators=100` |
 | **XGBoost** | Tăng cường độ dốc (Gradient Boosting), mặc định `n_estimators=100` |
@@ -80,10 +80,10 @@ Hệ thống thu thập dữ liệu giá nông sản thực tế theo ngày tạ
 * Mỗi chủng loại lúa gạo được chia thành 7 phần (1 phần Train khởi tạo + 6 phần Test liên tiếp — `docs/walk_forward_results.csv`).
 * Với các mặt hàng chủ lực chuỗi dài (`>120` phiên) như `NL IR 504` (`45,38 ± 23,20 VND/kg`) hay `Cám` (`53,55 ± 29,88 VND/kg`), **`Linear Regression`** duy trì sai số thấp và ổn định vượt trội; các mặt hàng mùa vụ ngắn (`NL OM 5451`, `24` phiên) có độ biến động lớn giữa các fold đầu.
 
-### 4.4. Dự báo biến thiên giá $\Delta y_t = y_t - y_{t-1}$ — 75 folds (`evaluate_differencing.py`)
-Chuyển biến mục tiêu sang mức biến thiên giá theo ngày ($\Delta y_t$), dự báo $\Delta \hat{y}_t$ bằng các đặc trưng dừng (`delta_lag_1`, `momentum_3`, `day_of_week` cho mô hình bảng; chuỗi trượt 14 bước chuẩn hóa `[-1, 1]` cho `PriceLSTM`), sau đó khôi phục $\hat{y}_t = y_{t-1} + \Delta\hat{y}_t$. Tổng hợp trên **75 folds** cộng gộp từ 12 mặt hàng ĐBSCL (`docs/differencing_results.csv`):
+### 4.4. Dự báo biến thiên giá Δyₜ = yₜ − yₜ₋₁ — 75 folds (`evaluate_differencing.py`)
+Chuyển biến mục tiêu sang mức biến thiên giá theo ngày (Δyₜ), dự báo Δŷₜ bằng các đặc trưng dừng (`delta_lag_1`, `momentum_3`, `day_of_week` cho mô hình bảng; chuỗi trượt 14 bước chuẩn hóa `[-1, 1]` cho `PriceLSTM`), sau đó khôi phục `ŷₜ = yₜ₋₁ + Δŷₜ`. Tổng hợp trên **75 folds** cộng gộp từ 12 mặt hàng ĐBSCL (`docs/differencing_results.csv`):
 
-| Mô hình | Giá gốc MAE | Giá gốc RMSE | Giá gốc MAPE | Sai phân $\Delta y_t$ MAE | Sai phân $\Delta y_t$ RMSE | Sai phân $\Delta y_t$ MAPE | Giảm MAE |
+| Mô hình | Giá gốc MAE | Giá gốc RMSE | Giá gốc MAPE | Sai phân Δyₜ MAE | Sai phân Δyₜ RMSE | Sai phân Δyₜ MAPE | Giảm MAE |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Linear Regression** | `226,20` | `258,55` | `2,32%` | `66,87` | `104,76` | `0,79%` | `-70,4%` |
 | **Random Forest** | `193,51` | `228,72` | `2,41%` | `61,33` | `102,47` | `0,74%` | `-68,3%` |
@@ -93,8 +93,8 @@ Chuyển biến mục tiêu sang mức biến thiên giá theo ngày ($\Delta y_
 ### 4.5. Đối chứng dài hạn trên dữ liệu World Bank — 6 folds/chuỗi (`evaluate_worldbank_benchmark.py`)
 Đơn vị: `USD/tấn` (`docs/worldbank_benchmark_results.csv`):
 
-* **Gạo 5% tấm Thái Lan (`777 tháng`, ~65 năm):** Với sai phân $\Delta y_t$, cả **`Linear Regression` (`13,33 USD/tấn`, MAPE `3,76%`)** và **`PriceLSTM` (`13,56 USD/tấn`, MAPE `3,83%`)** đều **vượt thắng đường chuẩn `Naïve` (`13,84 USD/tấn`, MAPE `3,92%`)**.
-* **Gạo 5% tấm Việt Nam (`239 tháng`, ~20 năm):** Kỹ thuật $\Delta y_t$ giúp mô hình cây giảm gần **50%** sai số; `Linear Regression` (`17,68`) & `PriceLSTM` (`17,98`) tiệm cận `Naïve` (`17,54`).
+* **Gạo 5% tấm Thái Lan (`777 tháng`, ~65 năm):** Với sai phân Δyₜ, cả **`Linear Regression` (`13,33 USD/tấn`, MAPE `3,76%`)** và **`PriceLSTM` (`13,56 USD/tấn`, MAPE `3,83%`)** đều **vượt thắng đường chuẩn `Naïve` (`13,84 USD/tấn`, MAPE `3,92%`)**.
+* **Gạo 5% tấm Việt Nam (`239 tháng`, ~20 năm):** Kỹ thuật Δyₜ giúp mô hình cây giảm gần **50%** sai số; `Linear Regression` (`17,68`) & `PriceLSTM` (`17,98`) tiệm cận `Naïve` (`17,54`).
 
 <details>
 <summary><b>Xem bảng số liệu chi tiết World Bank (USD/tấn)</b></summary>
